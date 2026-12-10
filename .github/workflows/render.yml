@@ -145,7 +145,7 @@ jobs:
         with: { name: audio, path: build }
       - name: Concatenate chunks + mux audio
         run: |
-          ls chunks | sort -t_ -k2 -n | sed "s#^#file 'chunks/#; s#\$#'#" > build/list.txt
+          ls chunks | sort -t_ -k2 -n | sed "s#^#file '$PWD/chunks/#; s#\$#'#" > build/list.txt
           cat build/list.txt | head -3
           mkdir -p out
           ffmpeg -y -hide_banner -loglevel warning -f concat -safe 0 -i build/list.txt -i build/final_audio.wav \
