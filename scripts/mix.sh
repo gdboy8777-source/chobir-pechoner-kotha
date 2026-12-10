@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Final audio mix:  narration (foreground)  +  Adana–Teental (very low, gently ducked, swells at the letter & final photo)  +  SFX bed (quiet)
+set -euo pipefail
+PLAN=build/plan.json
+TOTAL=$(python3 -c "import json;p=json.load(open('$PLAN'));print(p['total']/p['fps'])")
+START=$(python3 -c "import json;p=json.load(open('$PLAN'));print(p['narrationStart'])")
+DELAY_MS=$(python3 -c "print(int($START*1000))")
+SW=$(python3 - <<'PY'
+import json
+p=json.load(open('build/plan.json'))
+terms=[f"between(t,{s['a']:.2f},{s['b']:.2f})" for s in p['swell']]
+print("+".join(terms))
+PY
+)
+FADE_OUT_AT=$(python3 -c "print(max(0,$TOTAL-5))")
+
+ffmpeg -y -hide_banner -loglevel warning \
+  -i public/audio/narration.wav \
+  -stream_loop -1 -i public/audio/music.mp3 \
+  -i build/sfx.wav \
+  -filter_complex "
+    [0:a]aresample=48000,adelay=${DELAY_MS}|${DELAY_MS},apad=whole_dur=${TOTAL},highpass=f=60,acompressor=threshold=0.1:ratio=2.2:attack=15:release=250,volume=1.0[nar];
+    [nar]asplit=2[narmix][narkey];
+    [1:a]aresample=48000,atrim=0:${TOTAL},asetpts=N/SR/TB,volume='0.070+0.040*min(1,${SW})':eval=frame,afade=t=in:st=0:d=3,afade=t=out:st=${FADE_OUT_AT}:d=5[mus];
+    [mus][narkey]sidechaincompress=threshold=0.03:ratio=3.5:attack=60:release=700:makeup=1[musd];
+    [2:a]aresample=48000,atrim=0:${TOTAL},volume=0.75[sfx];
+    [narmix][musd][sfx]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[mix]
+  " -map "[mix]" -t "${TOTAL}" -c:a pcm_s16le build/final_audio.wav
+echo "audio mixed: $(ffprobe -v error -show_entries format=duration -of csv=p=0 build/final_audio.wav)s"

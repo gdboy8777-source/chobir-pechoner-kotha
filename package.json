@@ -1,0 +1,28 @@
+{
+  "name": "chobir-pechoner-kotha",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "ছবির পেছনের কথা — a code-based 2D animated short (Remotion, React/SVG)",
+  "scripts": {
+    "start": "remotion studio src/film/index.ts",
+    "plan": "tsx scripts/plan.ts",
+    "render": "remotion render src/film/index.ts Film out/video.mp4"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.549",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/google-fonts": "^4.0.549",
+    "@remotion/noise": "^4.0.549",
+    "@remotion/renderer": "^4.0.549",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.17",
+    "@types/react": "19.2.7",
+    "tsx": "^4.23.15",
+    "typescript": "5.9.3"
+  }
+}
