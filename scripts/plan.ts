@@ -17,6 +17,10 @@ const shots = BUILT.map((s) => {
     else warns++;
     console.log(`  [${i.level}] ${s.spec.id}: ${i.msg}`);
   }
+  for (const l of tl.lines) {
+    for (const m of tl.by[l.who]?.moves ?? []) if (m.kind === "walk" && m.f1 > l.start - 4 && m.f0 < l.end) console.log(`  [walk-while-speaking] ${s.spec.id}: ${l.who} walks f${m.f0}-${m.f1} but speaks f${l.start}-${l.end}`);
+  }
+  for (const id of Object.keys(tl.by)) for (const m of tl.by[id].moves) if (m.kind === "walk" && m.f1 - m.f0 > 0) console.log(`  [walk] ${s.spec.id}: ${id} ${Math.round(m.from.x)}→${Math.round(m.to.x)} f${m.f0}-${m.f1} (${((m.f1 - m.f0) / 30).toFixed(1)}s)`);
   for (const sy of tl.sync) if (Math.abs(sy.drift) > 6) console.log(`  [sync] ${s.spec.id}: ${sy.what} drift ${sy.drift}f`);
   for (const id of Object.keys(tl.by)) {
     for (const m of tl.by[id].moves) {

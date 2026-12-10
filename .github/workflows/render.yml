@@ -32,7 +32,7 @@ jobs:
         with: { node-version: 20, cache: npm, cache-dependency-path: package.json }
       - run: npm install --no-audit --no-fund
       - name: Compile every shot against the real narration cues (engine QA)
-        run: npx tsx scripts/plan.ts | tee build/plan.log
+        run: mkdir -p build && npx tsx scripts/plan.ts | tee build/plan.log
       - name: Matrix
         id: m
         run: |

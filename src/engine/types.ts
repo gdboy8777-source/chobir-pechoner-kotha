@@ -223,6 +223,7 @@ export type Action =
   | { t: "look"; who: string; at: string; dur: number }
   | { t: "event"; name: "blackout" | "candle" | "lights" | "door-open" | "door-close" | "thunder" }
   | { t: "wait"; frames: number }
+  | { t: "waitUntil"; frame: number }
   | { t: "par"; actions: Action[] }
   | { t: "seq"; actions: Action[] };
 

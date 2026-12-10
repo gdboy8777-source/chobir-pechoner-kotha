@@ -38,8 +38,8 @@ export const SHOTS: ShotSpec[] = [
     scene: "home",
     from: 0,
     to: 1,
-    roles: [R("jamila", "jamila", "yard-left", ["cloth"]), R("harun", "harun", "yard-right", [], true)],
-    acts: { 0: [W(30), enter("harun", "door", "yard-right")], 1: [E("jamila", "surprised"), react("jamila", "gasp", 22)] },
+    roles: [R("jamila", "jamila", "yard-left", ["cloth"]), R("harun", "harun", "yard-mid", [], true)],
+    acts: { 0: [enter("harun", "door", "yard-mid")], 1: [E("jamila", "surprised"), react("jamila", "gasp", 22)] },
     say: { 1: { emo: "shy", emo2: "nervous", mix: 0.4, g: "talk", to: "jamila" } },
   },
   // ───────────── 02 · হাসি, অভিমান ─────────────
@@ -162,8 +162,8 @@ export const SHOTS: ShotSpec[] = [
     scene: "home",
     from: 39,
     to: 43,
-    roles: [R("jamila", "jamila", "yard-right", ["notebook"]), R("roushan", "roushon", "yard-left", ["bag"], true)],
-    acts: { 39: [enter("roushan", "left", { near: "jamila", gap: 330 })], 41: [E("jamila", "forced-smile")], 43: [E("jamila", "sad"), react("jamila", "sigh", 40), W(60), go("roushan", "exit-l")] },
+    roles: [R("jamila", "jamila", "yard-right", ["notebook"]), R("roushan", "roushon", "yard-left", ["bag"])],
+    acts: { 39: [look("roushan", "jamila", 40)], 41: [E("jamila", "forced-smile")], 43: [E("jamila", "sad"), react("jamila", "sigh", 40), W(60), go("roushan", "exit-l")] },
     say: { 40: { emo: "surprised", g: "explain", to: "jamila" }, 42: { emo: "forced-smile", g: "wave", to: "roushan" } },
   },
   // ───────────── 10 · রাতে প্রশ্ন ─────────────

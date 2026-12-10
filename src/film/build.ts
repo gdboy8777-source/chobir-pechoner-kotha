@@ -43,11 +43,10 @@ export interface BuiltShot {
 function buildStory(spec: ShotSpec, units: Unit[], a: number): Story {
   const roleIds = spec.roles.map((r) => r.id);
   const roles: RoleSlot[] = spec.roles.map((r) => ({ id: r.id, pool: [r.arch], spot: r.spot, props: r.props, hidden: r.hidden }));
-  const beats: Action[] = [];
-  let tPrev = 12;
+  const narr: Action[] = [];
+  const acting: Action[] = [];
   for (const u of units) {
     const s = u.f0 - a;
-    const e = u.f1 - a;
     const o = spec.say?.[u.id] ?? {};
     let unitAct: Action;
     if (u.kind === "say" && u.who && roleIds.includes(u.who)) {
@@ -56,12 +55,12 @@ function buildStory(spec: ShotSpec, units: Unit[], a: number): Story {
     } else {
       unitAct = { t: "narrate", text: u.text };
     }
+    narr.push(unitAct);
     const acts = spec.acts?.[u.id];
-    if (acts && acts.length) {
-      beats.push({ t: "par", actions: [{ t: "seq", actions: [{ t: "wait", frames: Math.max(0, s - tPrev) }, ...acts] }, unitAct] });
-    } else beats.push(unitAct);
-    tPrev = unitAct.t === "say" ? e + 8 : e;
+    // acting runs on its own track, pinned to the absolute start of the narration unit – long walks never delay the voice cues
+    if (acts && acts.length) acting.push({ t: "waitUntil", frame: s }, ...acts);
   }
+  const beats: Action[] = [{ t: "par", actions: [{ t: "seq", actions: acting }, { t: "seq", actions: narr }] }];
   return {
     key: "film-" + spec.id,
     title: spec.id,

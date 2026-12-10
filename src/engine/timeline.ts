@@ -945,6 +945,8 @@ export function compile(storyKey: string, seed: number, opts: CompileOpts = {}):
         }
         return t + dur;
       }
+      case "waitUntil":
+        return Math.max(t, a.frame);
       case "wait":
         return t + a.frames;
       case "par": {
