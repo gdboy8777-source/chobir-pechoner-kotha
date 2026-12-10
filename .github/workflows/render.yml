@@ -18,6 +18,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   CI: "true"
 
@@ -167,3 +171,19 @@ jobs:
         run: |
           TAG="v1.0.${GITHUB_RUN_NUMBER}"
           gh release create "$TAG" out/chobir-pechoner-kotha.mp4 out/thumb_60.jpg out/thumb_330.jpg --title "ছবির পেছনের কথা — final render ($TAG)" --notes "Rendered on GitHub Actions (Remotion). 1920×1080, 30 fps, narration + Adana–Teental (low) + environmental SFX."
+
+  transcribe:
+    # independent audio check: transcribe the narration (Bengali) with word timestamps and compare against the aligned script units
+    needs: plan
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: plan, path: build }
+      - name: Whisper transcription
+        run: |
+          sudo apt-get update -y && sudo apt-get install -y ffmpeg
+          pip install faster-whisper
+          python3 scripts/transcribe.py
+      - uses: actions/upload-artifact@v4
+        with: { name: transcript, path: build/transcript.json }

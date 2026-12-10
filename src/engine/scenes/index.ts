@@ -44,6 +44,6 @@ for (const id of ["home", "wedding", "ward", "shop", "room", "school", "print"] 
   );
 }
 SCENES.home.spots.push(
-  { id: "pair-l", kind: "stand", x: 850, y: 925, face: 1, why: "ছবির জন্য পাশাপাশি", roles: ["*"] },
-  { id: "pair-r", kind: "stand", x: 1010, y: 930, face: -1, why: "ছবির জন্য পাশাপাশি", roles: ["*"] },
+  { id: "pair-l", kind: "stand", x: 800, y: 925, face: 1, why: "ছবির জন্য পাশাপাশি", roles: ["*"] },
+  { id: "pair-r", kind: "stand", x: 1060, y: 930, face: -1, why: "ছবির জন্য পাশাপাশি", roles: ["*"] },
 );

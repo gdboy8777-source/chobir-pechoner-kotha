@@ -266,7 +266,7 @@ export const SHOTS: ShotSpec[] = [
       88: [enter("harun", "door", "yard-mid")],
       89: [E("jamila", "shy"), go("jamila", "veranda")],
       90: [E("harun", "worried")],
-      92: [E("jamila", "happy"), go("jamila", { near: "harun", gap: 150 })],
+      92: [E("jamila", "happy"), go("jamila", { near: "harun", gap: 250 })],
     },
     say: { 91: { emo: "happy", g: "beckon", to: "jamila" } },
   },
@@ -413,7 +413,7 @@ export const SHOTS: ShotSpec[] = [
     night: true,
     roles: [R("jamila", "jamila", "left"), R("harun", "harunNew", "mid", ["frame"]), R("nipa", "nipa", "far-right")],
     acts: {
-      129: [E("jamila", "happy"), { t: "put", who: "harun", prop: "frame", at: "nail" }],
+      129: [E("jamila", "happy"), { t: "put", who: "harun", prop: "frame", at: "nail" }, go("harun", "right")],
       130: [look("nipa", "nail", 50)],
       132: [E("jamila", "laugh"), E("harun", "laugh"), E("nipa", "laugh")],
     },
@@ -435,7 +435,7 @@ export const SHOTS: ShotSpec[] = [
     from: 136,
     to: 140,
     night: true,
-    roles: [R("jamila", "jamila", "mid", ["frame"])],
+    roles: [R("jamila", "jamila", "left", ["frame"])],
     acts: { 136: [E("jamila", "relieved"), { t: "put", who: "jamila", prop: "frame", at: "nail" }], 137: [E("jamila", "happy")], 138: [look("jamila", "nail", 200), E("jamila", "relieved")], 139: [E("jamila", "sad"), W(120), E("jamila", "relieved")], 140: [E("jamila", "happy")] },
   },
   {
@@ -444,7 +444,7 @@ export const SHOTS: ShotSpec[] = [
     from: 141,
     to: 142,
     night: true,
-    roles: [R("jamila", "jamila", "mid")],
+    roles: [R("jamila", "jamila", "left")],
     acts: { 141: [look("jamila", "nail", 100), E("jamila", "happy")], 142: [E("jamila", "relieved")] },
     insets: [
       { unit: 141, kind: "family", off: 6 },

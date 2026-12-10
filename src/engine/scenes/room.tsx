@@ -60,7 +60,7 @@ const Back: SceneDef["Back"] = ({ ctx }) => {
       {/* the (still bare) nail for the photo – centre wall */}
       <g>
         <rect x={880} y={260} width={290} height={330} fill="none" />
-        <circle cx={1020} cy={300} r={5} fill="#6b6a74" stroke={INK} strokeWidth={2} />
+        <circle cx={1000} cy={384} r={5} fill="#6b6a74" stroke={INK} strokeWidth={2} />
       </g>
       {/* wall calendar + old almanac */}
       <g transform="translate(1260,210)">
@@ -93,7 +93,7 @@ const layers: SceneDef["layers"] = () => [
     key: "trunk",
     y: 925,
     node: (
-      <g transform="translate(1520,925)">
+      <g transform="translate(1440,925)">
         <rect x={-110} y={-110} width={220} height={110} rx={6} fill="#5d6a74" stroke={INK} strokeWidth={5} />
         <rect x={-114} y={-134} width={228} height={30} rx={10} fill="#707e89" stroke={INK} strokeWidth={5} />
         <path d="M -110,-60 H 110 M -40,-110 V 0 M 40,-110 V 0" stroke={INK} strokeOpacity={0.4} strokeWidth={3} />
@@ -145,14 +145,14 @@ export const room: SceneDef = {
     { id: "right", kind: "stand", x: 1210, y: 915, face: -1, why: "ঘরের ডান দিকে", roles: ["*"] },
     { id: "mid", kind: "stand", x: 960, y: 940, face: 1, why: "ঘরের মাঝে", roles: ["*"] },
     { id: "far-right", kind: "stand", x: 1500, y: 960, face: -1, why: "দরজার কাছে", roles: ["*"] },
-    { id: "bed", kind: "sit", x: 1700, y: 915, seatH: 96, face: -1, why: "চৌকির কিনারে বসে", roles: ["*"] },
+    { id: "bed", kind: "sit", x: 1760, y: 915, seatH: 96, face: -1, why: "চৌকির কিনারে বসে", roles: ["*"] },
     { id: "stool", kind: "sit", x: 1260, y: 905, seatH: 54, face: -1, why: "টুলে উঠে", roles: ["*"] },
   ],
   blocked: [
-    { x: 1410, y: 800, w: 220, h: 130 },
+    { x: 1326, y: 800, w: 230, h: 130 },
     { x: 70, y: 250, w: 250, h: 548 },
   ],
-  points: { door: { x: 1900, y: 700 }, sky: { x: 960, y: 100 }, lamp: { x: 1000, y: 100 }, nail: { x: 1020, y: 560 }, handle: { x: 1850, y: 700 }, table: { x: 1260, y: 850 } },
+  points: { door: { x: 1900, y: 700 }, sky: { x: 960, y: 100 }, lamp: { x: 1000, y: 100 }, nail: { x: 1000, y: 470 }, handle: { x: 1850, y: 700 }, table: { x: 1260, y: 850 } },
   entrances: { right: { x: 2040, y: 960 }, kitchen: { x: 200, y: 830 } },
   Back,
   layers,
